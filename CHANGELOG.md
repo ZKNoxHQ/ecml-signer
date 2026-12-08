@@ -50,6 +50,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The blind-sign branch of `SIGN_TX` triggers on the transaction memo, which is
   attacker-controlled; it is now behind the opt-in. It is demo code inherited
   from the boilerplate and should be removed.
+- **Ledger guidelines.** The app no longer carries the identity of the Ledger
+  app template, which the guidelines enforcer rejects:
+  - icons: the ZKNOX set (`icons/app_zknox_*`, `glyphs/app_zknox_*`, shared
+    with the other ZKNOX device apps) replaces `app_boilerplate_*`. The icon
+    is on the home and review screens, so 395 golden snapshots are regenerated;
+    they differ from the previous ones inside the icon only;
+  - variant: `VARIANT_VALUES = ecml_signer` instead of the template's `BOL`
+    (`make COIN=BOL` is no longer a valid variant);
+  - `README.md` and `APP_SPECIFICATION.md` describe ECML-Signer, and their
+    headings no longer name the template.
+
+  No change to the APDU interface or to the signing code. One check stays red
+  until Ledger registers the app: `app_load_params` compares the curves, paths
+  and flags with the `ecml_signer` entry of `LedgerHQ/ledger-app-database`,
+  which does not exist yet.
 
 ### Removed
 

@@ -1,20 +1,19 @@
 # Technical Specification
 
-> **Warning**
-This documentation is a template and shall be updated with your own APDUs.
-
 ## About
 
-This documentation describes the APDU messages interface to communicate with the Boilerplate application.
+This documentation describes the APDU messages interface to communicate with the ECML-Signer application.
 
 The application covers the following functionalities :
 
-- Get a public Boilerplate address given a BIP 32 path
-- Sign a basic Boilerplate transaction given a BIP 32 path and raw transaction
+- Sign a 32-byte hash or an ERC-4337 UserOperation with ECDSA and ML-DSA at once (hybrid signature)
+- Generate an ML-DSA key (ML-DSA-44 or ML-DSA-65) from a BIP 32 path, export its public key, sign with it
+- Get a public address given a BIP 32 path
+- Sign a basic transaction given a BIP 32 path and raw transaction
 - Sign a token transaction given a BIP 32 path, token address, and raw transaction
 - Provide dynamic token metadata via CAL (Crypto Asset List) signed descriptors
-- Retrieve the Boilerplate app version
-- Retrieve the Boilerplate app name
+- Retrieve the app version
+- Retrieve the app name
 
 The application interface can be accessed over HID or BLE
 
@@ -148,7 +147,7 @@ ML-DSA material in 255-byte chunks. See `tests/standalone/test_stack_watermark.p
 for the measurement.
 
 
-### GET BOILERPLATE PUBLIC ADDRESS
+### GET PUBLIC ADDRESS
 
 #### Description
 
@@ -183,11 +182,11 @@ The address can be optionally checked on the device before being returned.
 | Chain code length                                                | 1      |
 | Chain code                                                       | var    |
 
-### SIGN BOILERPLATE TRANSACTION
+### SIGN TRANSACTION
 
 #### Description
 
-This command signs a Boilerplate transaction after having the user validate the transactions parameters.
+This command signs a transaction after having the user validate the transactions parameters.
 
 The input data is the RLP encoded transaction streamed to the device in 255 bytes maximum data chunks.
 
@@ -254,7 +253,7 @@ When transaction data requires chunking across multiple APDUs:
 | Signature                                            | variable |
 | v                                                    | 1        |
 
-### SIGN BOILERPLATE TOKEN TRANSACTION
+### SIGN TOKEN TRANSACTION
 
 #### Description
 
@@ -343,7 +342,7 @@ The token transaction has the following format:
 
 #### Description
 
-This command returns boilerplate application version
+This command returns the application version
 
 #### Coding
 
@@ -369,7 +368,7 @@ None
 
 #### Description
 
-This command returns boilerplate application name
+This command returns the application name
 
 #### Coding
 
@@ -465,7 +464,7 @@ The input data is a TLV-encoded descriptor with the following outer tags
 
 **TUID Field (tag 0x07):**
 The TUID field content is application specific. It is recommended to make it a nested TLV structure itself.
-In the Boilerplate made up implementation it contains a single tag:
+In this application, which keeps the example of the Ledger app template, it contains a single tag:
 
 | Tag  | Description        | Length |
 | ---  | ---                | ---    |

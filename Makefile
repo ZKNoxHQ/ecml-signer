@@ -38,18 +38,18 @@ APP_SOURCE_PATH += src
 
 # Application icons following guidelines:
 # https://developers.ledger.com/docs/embedded-app/design-requirements/#device-icon
-ICON_NANOX = icons/app_boilerplate_14px.gif
-ICON_NANOSP = icons/app_boilerplate_14px.gif
-ICON_STAX = icons/app_boilerplate_32px.gif
-ICON_FLEX = icons/app_boilerplate_40px.gif
-ICON_APEX_P = icons/app_boilerplate_32px_apex.png
+ICON_NANOX = icons/app_zknox_14px.gif
+ICON_NANOSP = icons/app_zknox_14px.gif
+ICON_STAX = icons/app_zknox_32px.gif
+ICON_FLEX = icons/app_zknox_40px.gif
+ICON_APEX_P = icons/app_zknox_32px_apex.png
 
 ifeq ($(TARGET_NAME),$(filter $(TARGET_NAME),TARGET_NANOX TARGET_NANOS2))
     # With the Nano NBGL Design, the Home Screen icon is the reverse of the App icon:
     # It should be on white background, with rounded corners.
     # This definition allows SDK Makefiles to automatically generate it based on the App icon.
     # Please note that the icon is dynamically generated, and declared in the .gitignore to avoid storing it.
-    ICON_HOME_NANO = glyphs/home_boilerplate_14px.gif
+    ICON_HOME_NANO = glyphs/home_zknox_14px.gif
 endif
 
 # Application allowed derivation curves.
@@ -75,8 +75,11 @@ PATH_APP_LOAD_PARAMS = "44'/60'" "44'/1'"   # Ethereum (60) + Testnet (1)
 # - <VARIANT_VALUES> a list of variant that can be build using this app code.
 #   * It must at least contains one value.
 #   * Values can be the app ticker or anything else but should be unique.
+# The variant is the key of the app in LedgerHQ/ledger-app-database
+# (app-load-params-db.json), which the guidelines enforcer checks the
+# APP_LOAD_PARAMS against: the entry has to exist there under this name.
 VARIANT_PARAM = COIN
-VARIANT_VALUES = BOL
+VARIANT_VALUES = ecml_signer
 
 # Enabling DEBUG flag will enable PRINTF for speculos
 #DEBUG = 1
